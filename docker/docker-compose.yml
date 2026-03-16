@@ -1,0 +1,15 @@
+version: "3.9"
+services:
+  devagent:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    ports:
+      - "8000:8000"
+    environment:
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+      - OPENAI_MODEL=${OPENAI_MODEL:-gpt-4o-mini}
+      - SECRET_KEY=${SECRET_KEY:-change_me}
+      - DATABASE_URL=${DATABASE_URL:-sqlite:///./devagent_v11.db}
+      - DEMO_MODE=${DEMO_MODE:-false}
+      - WORKSPACE_ROOT=${WORKSPACE_ROOT:-workspace_runs}

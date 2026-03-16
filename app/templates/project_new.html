@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+  <h2>Create Project</h2>
+  <form method="post">
+    <label>Project Name</label>
+    <input type="text" name="name" required>
+
+    <label>Demo Goal</label>
+    <select name="demo_goal">
+      <option value="">Select a demo goal</option>
+      {% for d in demo_goals %}
+      <option value="{{ d.goal }}">{{ d.name }}</option>
+      {% endfor %}
+    </select>
+
+    <label>Manual Goal</label>
+    <textarea name="goal" rows="4" placeholder="Build an expense tracker with authentication and reports"></textarea>
+
+    <label>Jira Story Text</label>
+    <textarea name="jira_story_text" rows="4" placeholder="FIN-241 Add expense export feature&#10;Acceptance: CSV export from reports page"></textarea>
+
+    <label>Email Requirement Text</label>
+    <textarea name="email_text" rows="4" placeholder="Subject: Expense Export&#10;We need the ability to export expense reports to CSV."></textarea>
+
+    <label>GitHub Issue Text</label>
+    <textarea name="github_issue_text" rows="4" placeholder="Issue: Add dashboard trend charts and export support"></textarea>
+
+    <label>Gmail Query (optional)</label>
+    <input type="text" name="gmail_query" placeholder="is:unread newer_than:7d">
+
+    <button type="submit">Create Project</button>
+  </form>
+</div>
+{% endblock %}

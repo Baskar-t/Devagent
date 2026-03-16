@@ -1,0 +1,15 @@
+fastapi
+uvicorn
+pydantic
+openai
+python-dotenv
+sqlalchemy
+jinja2
+requests
+pytest
+passlib[bcrypt]
+python-multipart
+python-dotenv
+email-validator
+dotenv
+itsdangerous

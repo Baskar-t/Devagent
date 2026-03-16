@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Create Autonomous Run</h2>
+<form method="post" action="/projects/create" class="card">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+  <label>Project name</label>
+  <input name="name" value="generated-app" required>
+
+  <label>Requirement source</label>
+  <select name="source_type">
+    <option value="manual">Manual Prompt</option>
+    <option value="email">Email</option>
+    <option value="jira">Jira</option>
+  </select>
+
+  <label>Goal / Prompt</label>
+  <textarea name="prompt" rows="4">Build an expense tracker with user login, categories, monthly reports, and CSV export.</textarea>
+
+  <label>Clarifications</label>
+  <textarea name="clarifications" rows="3">Use FastAPI and SQLite. Keep it simple and runnable.</textarea>
+
+  <h3>Email Source (optional)</h3>
+  <label>Email Subject</label>
+  <input name="email_subject" value="Need expense tracker MVP">
+  <label>Email Body</label>
+  <textarea name="email_body" rows="4">We need an expense tracker for employees with login, expense categories, monthly reports, and CSV export.</textarea>
+
+  <h3>Jira Source (optional)</h3>
+  <label>Jira Key</label>
+  <input name="jira_key" value="FIN-101">
+  <label>Jira Summary</label>
+  <input name="jira_summary" value="Build expense tracker MVP">
+  <label>Jira Description</label>
+  <textarea name="jira_description" rows="4">Create an expense tracking application with authentication, categories, reports, and export capability.</textarea>
+  <label>Jira Acceptance Criteria</label>
+  <textarea name="jira_acceptance" rows="3">Users can log in, create expenses, group by category, view monthly reports, and export CSV.</textarea>
+
+  <button type="submit">Start Autonomous Run</button>
+  {% if error %}<p class="error">{{ error }}</p>{% endif %}
+</form>
+{% endblock %}
